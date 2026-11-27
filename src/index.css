@@ -51,6 +51,15 @@ body {
   font-family: var(--font-heading);
 }
 
+.serif-italic {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+}
+
+.pricing-ambient-glow {
+  background: radial-gradient(ellipse 65% 45% at 50% 25%, rgba(0, 245, 65, 0.12), rgba(0, 212, 245, 0.06), transparent 70%);
+}
+
 .animated-grid {
   background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0,245,65,0.08), transparent), 
                     radial-gradient(ellipse 60% 40% at 100% 50%, rgba(0,212,245,0.05), transparent);

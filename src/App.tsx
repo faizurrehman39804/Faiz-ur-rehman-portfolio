@@ -5,6 +5,7 @@ import Skills from "@/components/Skills";
 import BusinessDev from "@/components/BusinessDev";
 import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
+import Pricing from "@/components/Pricing";
 import Blog from "@/components/Blog";
 import CodeConnect from "@/components/CodeConnect";
 import StarBackground from "@/components/StarBackground";
@@ -346,6 +347,7 @@ export default function App() {
           <BusinessDev />
           <Experience />
           <Projects />
+          <Pricing />
           <Blog />
 
           {/* Marquee Divider Before Connect */}

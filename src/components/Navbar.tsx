@@ -14,10 +14,11 @@ interface NavItem {
 const navItems: NavItem[] = [
   { name: "HOME", href: "#home" },
   { name: "ABOUT", href: "#about" },
+  { name: "PROJECTS", href: "#projects" },
+  { name: "PRICING", href: "#pricing" },
   { name: "STACK", href: "#skills" },
   { name: "CLIENT DEV", href: "#business-dev" },
   { name: "EXPERIENCE", href: "#experience" },
-  { name: "PROJECTS", href: "#projects" },
   { name: "BLOG", href: "#blog" },
 ];
 
@@ -32,7 +33,7 @@ export default function Navbar() {
       setScrolled(window.scrollY > 30);
 
       // Section tracking for active pill
-      const sections = ["home", "about", "skills", "business-dev", "experience", "projects", "blog", "connect"];
+      const sections = ["home", "about", "projects", "pricing", "skills", "business-dev", "experience", "blog", "connect"];
       const scrollY = window.scrollY + 200;
 
       for (const sectionId of sections) {
@@ -87,16 +88,17 @@ export default function Navbar() {
                 : "bg-[#14151a]/60 backdrop-blur-md border border-white/5 shadow-lg"
             }`}
           >
-            {/* Logo / Brand with live indicator */}
+            {/* Logo / Brand with glowing green circle badge matching image */}
             <Magnetic strength={0.2}>
               <a
                 href="#home"
-                className="flex items-center gap-2.5 group cursor-pointer"
+                className="flex items-center gap-2.5 sm:gap-3 group cursor-pointer"
                 aria-label="Faiz Ur Rehman - Home"
               >
-                <div className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary shadow-[0_0_8px_#00f541]" />
+                <div className="w-8 h-8 rounded-full bg-primary text-black flex items-center justify-center font-black shadow-[0_0_16px_rgba(0,245,65,0.65)] group-hover:scale-105 transition-transform shrink-0">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                  </svg>
                 </div>
                 <div className="heading-font text-xl sm:text-2xl tracking-wider italic lowercase select-none">
                   <span className="text-primary group-hover:drop-shadow-[0_0_10px_rgba(0,245,65,0.6)] transition-all">
@@ -147,13 +149,13 @@ export default function Navbar() {
 
             {/* Right Action: Magnetic CTA & Social Glass Icons */}
             <div className="hidden md:flex items-center gap-2 sm:gap-3">
-              {/* Connect Button */}
+              {/* Build Stuff Button matching screenshot */}
               <Magnetic strength={0.25}>
                 <a
                   href="#connect"
-                  className="relative group overflow-hidden px-4 py-2 rounded-full border border-primary/40 bg-primary/10 text-primary hover:bg-primary hover:text-black font-semibold text-xs uppercase tracking-widest transition-all duration-300 shadow-[0_0_20px_rgba(0,245,65,0.15)] hover:shadow-[0_0_25px_rgba(0,245,65,0.5)] whitespace-nowrap flex items-center gap-1.5"
+                  className="relative group overflow-hidden px-4 sm:px-5 py-2 rounded-full border border-primary/50 bg-primary/10 text-primary hover:bg-primary hover:text-black font-bold text-xs uppercase tracking-widest transition-all duration-300 shadow-[0_0_20px_rgba(0,245,65,0.2)] hover:shadow-[0_0_25px_rgba(0,245,65,0.6)] whitespace-nowrap flex items-center gap-1.5"
                 >
-                  <TextRoll activeClassName="text-black">CONNECT</TextRoll>
+                  <TextRoll activeClassName="text-black">BUILD STUFF</TextRoll>
                   <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
                 </a>
               </Magnetic>
