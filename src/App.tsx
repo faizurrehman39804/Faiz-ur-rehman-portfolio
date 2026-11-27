@@ -341,13 +341,13 @@ export default function App() {
           </div>
         </section>
 
-        {/* REMAINING SECTIONS */}
+        {/* REMAINING SECTIONS IN EXACT SEQUENTIAL ORDER */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 mt-10 space-y-28 md:space-y-36">
+          <Projects />
+          <Pricing />
           <Skills />
           <BusinessDev />
           <Experience />
-          <Projects />
-          <Pricing />
           <Blog />
 
           {/* Marquee Divider Before Connect */}
