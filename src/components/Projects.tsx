@@ -217,7 +217,7 @@ function ProjectCard({ project }: { project: Project }) {
       </div>
 
       {/* Content Area */}
-      <div className="p-7 md:p-8 flex-1 flex flex-col relative z-20">
+      <div className="p-5 sm:p-8 flex-1 flex flex-col relative z-20">
         <div className="mb-3">
           <span className="text-xs font-mono font-medium text-primary uppercase tracking-widest">
             {project.category}
@@ -236,18 +236,18 @@ function ProjectCard({ project }: { project: Project }) {
         <div className="space-y-1.5 mb-6 pt-3 border-t border-white/5">
           {project.highlights.map((item, idx) => (
             <div key={idx} className="flex items-center gap-2 text-xs text-foreground/80 font-mono">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+              <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
               <span>{item}</span>
             </div>
           ))}
         </div>
 
         {/* Tech Stack Pills */}
-        <div className="flex flex-wrap gap-2 mb-8">
+        <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-6 sm:mb-8">
           {project.techStack.map((tech, i) => (
             <span
               key={i}
-              className="text-xs font-semibold px-3 py-1 rounded-full bg-white/5 text-primary/90 border border-white/10 hover:border-primary/40 transition-colors"
+              className="text-[11px] sm:text-xs font-semibold px-2.5 sm:px-3 py-1 rounded-full bg-white/5 text-primary/90 border border-white/10 hover:border-primary/40 transition-colors"
             >
               {tech}
             </span>
@@ -255,13 +255,13 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
 
         {/* Action Buttons */}
-        <div className="flex items-center gap-4 mt-auto pt-5 border-t border-white/10">
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-auto pt-4 sm:pt-5 border-t border-white/10">
           <Magnetic strength={0.25}>
             <a
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-muted hover:text-white hover:border-white/30 transition-all uppercase tracking-wider"
+              className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-muted hover:text-white hover:border-white/30 transition-all uppercase tracking-wider"
               aria-label={`View source code for ${project.title}`}
             >
               <Github size={15} />
@@ -275,7 +275,7 @@ function ProjectCard({ project }: { project: Project }) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/40 text-xs font-bold text-primary hover:bg-primary hover:text-black transition-all uppercase tracking-wider shadow-[0_0_15px_rgba(0,245,65,0.2)]"
+                className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-primary/10 border border-primary/40 text-xs font-bold text-primary hover:bg-primary hover:text-black transition-all uppercase tracking-wider shadow-[0_0_15px_rgba(0,245,65,0.2)]"
                 aria-label={`Launch live demo for ${project.title}`}
               >
                 <ExternalLink size={15} />
@@ -316,10 +316,10 @@ export default function Projects() {
           <div className="flex items-center gap-3 mb-2">
             <span className="w-8 h-px bg-primary" />
             <p className="text-primary font-mono text-xs uppercase tracking-widest">
-              // Ryan Ringer-Duffy Style Case Studies
+              // Selected Production Work
             </p>
           </div>
-          <h2 className="heading-font text-5xl md:text-7xl text-foreground -skew-x-3">
+          <h2 className="heading-font text-4xl sm:text-6xl md:text-7xl text-foreground -skew-x-3">
             FEATURED PROJECTS
           </h2>
           <p className="text-muted text-sm md:text-base max-w-xl mt-2 leading-relaxed">
@@ -328,7 +328,7 @@ export default function Projects() {
         </div>
 
         {/* Filter Pills */}
-        <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 p-1.5 rounded-2xl sm:rounded-full bg-white/5 border border-white/10 backdrop-blur-md max-w-full">
           {categories.map((cat) => {
             const isActive = activeCategory === cat;
             return (
@@ -336,7 +336,7 @@ export default function Projects() {
                 key={cat}
                 type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`relative px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all select-none ${
+                className={`relative px-3.5 sm:px-4 py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-mono uppercase tracking-wider transition-all select-none ${
                   isActive
                     ? "text-black font-bold bg-primary shadow-[0_0_15px_rgba(0,245,65,0.4)]"
                     : "text-muted hover:text-white hover:bg-white/5"

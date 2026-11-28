@@ -188,7 +188,7 @@ function BusinessSkillCard({ skill }: { skill: SkillArea }) {
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-[#16171d]/85 p-6 md:p-8 transition-all duration-300 hover:border-primary/50 hover:shadow-[0_16px_40px_rgba(0,245,65,0.12)] hover:-translate-y-1"
+      className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-[#16171d]/85 p-5 sm:p-7 md:p-8 transition-all duration-300 hover:border-primary/50 hover:shadow-[0_16px_40px_rgba(0,245,65,0.12)] hover:-translate-y-1"
       tabIndex={0}
       role="region"
       aria-label={skill.title}
@@ -266,7 +266,7 @@ export default function BusinessDev() {
                 // Client Acquisition & Value Delivery
               </p>
             </div>
-            <h2 className="heading-font text-5xl md:text-7xl text-foreground -skew-x-3">
+            <h2 className="heading-font text-4xl sm:text-6xl md:text-7xl text-foreground -skew-x-3">
               BUSINESS & CLIENT DEV
             </h2>
           </div>

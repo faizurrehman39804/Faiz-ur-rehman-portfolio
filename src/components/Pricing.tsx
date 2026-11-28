@@ -304,12 +304,12 @@ export default function Pricing() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="select-none leading-[0.92] tracking-tight mb-8"
+            className="select-none leading-[0.92] tracking-tight mb-6 sm:mb-8"
           >
-            <div className="heading-font text-5xl sm:text-7xl md:text-8xl lg:text-9xl text-white">
+            <div className="heading-font text-3xl sm:text-6xl md:text-8xl lg:text-9xl text-white">
               Premium Digital
             </div>
-            <div className="serif-italic text-5xl sm:text-7xl md:text-8xl lg:text-9xl text-white/95 mt-1 sm:mt-2 drop-shadow-[0_4px_30px_rgba(255,255,255,0.15)] font-normal">
+            <div className="serif-italic text-3xl sm:text-6xl md:text-8xl lg:text-9xl text-white/95 mt-1 sm:mt-2 drop-shadow-[0_4px_30px_rgba(255,255,255,0.15)] font-normal">
               Experiences
             </div>
           </motion.div>
@@ -320,7 +320,7 @@ export default function Pricing() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-muted text-base sm:text-lg md:text-xl leading-relaxed max-w-2xl mx-auto font-normal"
+            className="text-muted text-sm sm:text-lg md:text-xl leading-relaxed max-w-2xl mx-auto font-normal px-2"
           >
             Strategic design and development for founders, startups, and modern brands looking to create fast, cinematic, and unforgettable digital products.
           </motion.p>
@@ -331,12 +331,12 @@ export default function Pricing() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="mt-10 inline-flex items-center p-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md"
+            className="mt-8 sm:mt-10 inline-flex flex-wrap justify-center items-center p-1 sm:p-1.5 rounded-2xl sm:rounded-full bg-white/5 border border-white/10 backdrop-blur-md max-w-full gap-1"
           >
             <button
               type="button"
               onClick={() => setBillingCycle("project")}
-              className={`px-5 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all select-none ${
+              className={`px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-mono uppercase tracking-wider transition-all select-none ${
                 billingCycle === "project"
                   ? "bg-primary text-black font-bold shadow-[0_0_15px_rgba(0,245,65,0.4)]"
                   : "text-muted hover:text-white"
@@ -347,7 +347,7 @@ export default function Pricing() {
             <button
               type="button"
               onClick={() => setBillingCycle("monthly")}
-              className={`px-5 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all select-none ${
+              className={`px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-mono uppercase tracking-wider transition-all select-none ${
                 billingCycle === "monthly"
                   ? "bg-primary text-black font-bold shadow-[0_0_15px_rgba(0,245,65,0.4)]"
                   : "text-muted hover:text-white"

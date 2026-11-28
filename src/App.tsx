@@ -61,7 +61,7 @@ export default function App() {
                 {/* Massive Osmo Kinetic Heading with semantic H1 for Top SEO Ranking */}
                 <h1
                   className="leading-[0.88] tracking-tight heading-font select-none"
-                  style={{ fontSize: "clamp(3.5rem, 16vw, 11rem)" }}
+                  style={{ fontSize: "clamp(2.75rem, 13vw, 11rem)" }}
                   aria-label="Faiz Ur Rehman — Full-Stack Software Developer"
                 >
                   <motion.div
@@ -187,36 +187,36 @@ export default function App() {
                 </motion.div>
               </div>
 
-              {/* Stats Column */}
+              {/* Stats Column - Clean 3-card grid on mobile, vertical stack on desktop */}
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6, delay: 0.3 }}
-                className="flex lg:flex-col gap-6 sm:gap-8 lg:gap-10 lg:items-end mt-8 lg:mt-0 relative z-10"
+                className="grid grid-cols-3 gap-2.5 sm:gap-4 lg:flex lg:flex-col lg:gap-8 lg:items-end mt-8 lg:mt-0 relative z-10 w-full lg:w-auto"
               >
-                <div className="p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md text-left lg:text-right min-w-[130px] hover:border-primary/40 transition-colors">
-                  <h5 className="heading-font text-4xl md:text-5xl text-primary leading-none">
+                <div className="p-3 sm:p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md text-center lg:text-right min-w-0 sm:min-w-[130px] hover:border-primary/40 transition-colors">
+                  <h5 className="heading-font text-3xl sm:text-4xl lg:text-5xl text-primary leading-none">
                     1+
                   </h5>
-                  <p className="text-xs uppercase font-mono tracking-wider text-muted mt-2">
+                  <p className="text-[10px] sm:text-xs uppercase font-mono tracking-wider text-muted mt-1 sm:mt-2 truncate">
                     Years Exp.
                   </p>
                 </div>
 
-                <div className="p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md text-left lg:text-right min-w-[130px] hover:border-primary/40 transition-colors">
-                  <h5 className="heading-font text-4xl md:text-5xl text-secondary leading-none">
+                <div className="p-3 sm:p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md text-center lg:text-right min-w-0 sm:min-w-[130px] hover:border-primary/40 transition-colors">
+                  <h5 className="heading-font text-3xl sm:text-4xl lg:text-5xl text-secondary leading-none">
                     10+
                   </h5>
-                  <p className="text-xs uppercase font-mono tracking-wider text-muted mt-2">
+                  <p className="text-[10px] sm:text-xs uppercase font-mono tracking-wider text-muted mt-1 sm:mt-2 truncate">
                     GitHub Repos
                   </p>
                 </div>
 
-                <div className="p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md text-left lg:text-right min-w-[130px] hover:border-primary/40 transition-colors">
-                  <h5 className="heading-font text-4xl md:text-5xl text-white leading-none">
+                <div className="p-3 sm:p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md text-center lg:text-right min-w-0 sm:min-w-[130px] hover:border-primary/40 transition-colors">
+                  <h5 className="heading-font text-3xl sm:text-4xl lg:text-5xl text-white leading-none">
                     100%
                   </h5>
-                  <p className="text-xs uppercase font-mono tracking-wider text-muted mt-2">
+                  <p className="text-[10px] sm:text-xs uppercase font-mono tracking-wider text-muted mt-1 sm:mt-2 truncate">
                     Commitment
                   </p>
                 </div>
@@ -295,13 +295,13 @@ export default function App() {
                 </div>
               </motion.div>
 
-              {/* Osmo Spotlight Portrait Card */}
+              {/* Osmo Spotlight Portrait Card - Perfectly framed without cropping head/face */}
               <motion.div
                 ref={heroCardRef}
                 onMouseMove={handleHeroCardMouseMove}
                 onMouseEnter={() => setHeroCardHovered(true)}
                 onMouseLeave={() => setHeroCardHovered(false)}
-                className="relative w-full aspect-[4/5] max-h-[500px] overflow-hidden rounded-3xl border border-white/10 bg-[#16171d]/90 backdrop-blur-md shadow-2xl"
+                className="relative w-full max-w-[360px] sm:max-w-[420px] mx-auto aspect-[3/4] sm:aspect-[4/5] overflow-hidden rounded-3xl border border-white/10 bg-[#16171d]/90 backdrop-blur-md shadow-2xl"
                 initial={{ opacity: 0, scale: 0.96 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true, margin: "-50px" }}
@@ -317,22 +317,25 @@ export default function App() {
                   }}
                 />
 
-                <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#111216] via-transparent to-transparent opacity-80" />
+                {/* Subtle vignette gradient */}
+                <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#111216]/95 via-transparent to-transparent" />
 
-                <div className="absolute inset-0 flex items-center justify-center p-3">
+                {/* Image properly fitted and top-aligned so face is fully visible */}
+                <div className="absolute inset-0 flex items-center justify-center p-2 sm:p-2.5">
                   <img
                     src="/faaa.png"
                     alt="Faiz Ur Rehman"
-                    className="w-full h-full object-cover rounded-2xl filter saturate-[1.05] contrast-[1.02]"
+                    className="w-full h-full object-cover object-top rounded-2xl filter saturate-[1.04] contrast-[1.02]"
                   />
                 </div>
 
-                <div className="absolute bottom-6 left-6 right-6 z-20 flex items-center justify-between">
+                {/* Floating profile pill at bottom without covering photo */}
+                <div className="absolute bottom-3.5 left-3.5 right-3.5 z-20 flex items-center justify-between p-3 rounded-2xl bg-[#111216]/85 backdrop-blur-md border border-white/10 shadow-lg">
                   <div>
-                    <p className="text-xs font-mono uppercase tracking-widest text-primary">
+                    <p className="text-[11px] font-mono uppercase tracking-widest text-primary font-semibold">
                       Faiz Ur Rehman
                     </p>
-                    <p className="text-sm font-semibold text-white">Full-Stack Software Developer</p>
+                    <p className="text-xs font-semibold text-white/95">Full-Stack Software Developer</p>
                   </div>
                   <span className="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_8px_#00f541]" />
                 </div>
@@ -341,6 +344,7 @@ export default function App() {
           </div>
         </section>
 
+        {/* REMAINING SECTIONS */}
         {/* REMAINING SECTIONS IN EXACT SEQUENTIAL ORDER */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 mt-10 space-y-28 md:space-y-36">
           <Projects />
@@ -348,6 +352,8 @@ export default function App() {
           <Skills />
           <BusinessDev />
           <Experience />
+          <Projects />
+          <Pricing />
           <Blog />
 
           {/* Marquee Divider Before Connect */}

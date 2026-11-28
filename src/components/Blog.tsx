@@ -103,7 +103,7 @@ function BlogCard({ post }: { post: (typeof blogPosts)[0] }) {
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="group relative flex flex-col justify-between rounded-3xl border border-white/10 bg-[#16171d]/85 p-7 sm:p-8 overflow-hidden transition-all duration-300 hover:border-primary/50 hover:shadow-[0_16px_40px_rgba(0,245,65,0.12)]"
+      className="group relative flex flex-col justify-between rounded-3xl border border-white/10 bg-[#16171d]/85 p-5 sm:p-7 md:p-8 overflow-hidden transition-all duration-300 hover:border-primary/50 hover:shadow-[0_16px_40px_rgba(0,245,65,0.12)]"
     >
       {/* Osmo Spotlight Glow */}
       <div
@@ -167,7 +167,7 @@ export default function Blog() {
               // Engineering Notes & Deep Dives
             </p>
           </div>
-          <h2 className="heading-font text-5xl md:text-7xl text-foreground -skew-x-3">
+          <h2 className="heading-font text-4xl sm:text-6xl md:text-7xl text-foreground -skew-x-3">
             TECHNICAL WRITING
           </h2>
           <p className="text-muted text-sm md:text-base mt-2 max-w-xl">

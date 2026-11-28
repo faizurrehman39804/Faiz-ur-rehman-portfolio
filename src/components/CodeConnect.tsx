@@ -132,23 +132,23 @@ export default function CodeConnect({
           {/* LEFT: Interactive Code & Terminal Window */}
           <div className="rounded-2xl md:rounded-3xl bg-[#0f1118]/95 border border-[#232738] shadow-[0_12px_45px_rgba(0,0,0,0.7)] flex flex-col overflow-hidden backdrop-blur-xl">
 
-            {/* Titlebar */}
-            <div className="flex items-center justify-between px-4 py-3 bg-[#131620] border-b border-[#232738]/80 select-none">
+            {/* Titlebar - Responsive layout */}
+            <div className="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-4 py-2.5 sm:py-3 bg-[#131620] border-b border-[#232738]/80 select-none">
 
               {/* Left dots and tabs */}
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-2 sm:gap-4 flex-wrap">
                 {/* 3 Mac Buttons */}
-                <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-full bg-[#ff5f56] inline-block hover:opacity-80 cursor-pointer shadow-sm"></span>
-                  <span className="w-3 h-3 rounded-full bg-[#ffbd2e] inline-block hover:opacity-80 cursor-pointer shadow-sm"></span>
-                  <span className="w-3 h-3 rounded-full bg-[#27c93f] inline-block hover:opacity-80 cursor-pointer shadow-sm"></span>
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#ff5f56] inline-block shadow-sm"></span>
+                  <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#ffbd2e] inline-block shadow-sm"></span>
+                  <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#27c93f] inline-block shadow-sm"></span>
                 </div>
 
                 {/* Tabs */}
-                <div className="flex items-center gap-1.5 ml-1">
+                <div className="flex items-center gap-1">
                   <button
                     onClick={() => setActiveTab("code")}
-                    className={`px-3 py-1 text-xs font-mono rounded-md transition-all cursor-pointer ${activeTab === "code"
+                    className={`px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-mono rounded-md transition-all cursor-pointer ${activeTab === "code"
                       ? "bg-[#23283b] text-white font-medium border border-white/10 shadow-sm"
                       : "text-[#8890a6] hover:text-white hover:bg-white/5"
                       }`}
@@ -157,7 +157,7 @@ export default function CodeConnect({
                   </button>
                   <button
                     onClick={() => setActiveTab("terminal")}
-                    className={`px-3 py-1 text-xs font-mono rounded-md transition-all cursor-pointer ${activeTab === "terminal"
+                    className={`px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-mono rounded-md transition-all cursor-pointer ${activeTab === "terminal"
                       ? "bg-[#23283b] text-white font-medium border border-white/10 shadow-sm"
                       : "text-[#8890a6] hover:text-white hover:bg-white/5"
                       }`}
@@ -166,7 +166,7 @@ export default function CodeConnect({
                   </button>
                   <button
                     onClick={() => setActiveTab("output")}
-                    className={`px-3 py-1 text-xs font-mono rounded-md transition-all cursor-pointer ${activeTab === "output"
+                    className={`px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-mono rounded-md transition-all cursor-pointer ${activeTab === "output"
                       ? "bg-[#23283b] text-white font-medium border border-white/10 shadow-sm"
                       : "text-[#8890a6] hover:text-white hover:bg-white/5"
                       }`}
@@ -178,11 +178,11 @@ export default function CodeConnect({
               </div>
 
               {/* Right: Run Code Button & Copy */}
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5 sm:gap-2 ml-auto sm:ml-0">
                 <button
                   onClick={handleCopyCode}
                   title="Copy JSON"
-                  className="p-1.5 rounded-md text-[#8890a6] hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
+                  className="p-1 sm:p-1.5 rounded-md text-[#8890a6] hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
                 >
                   {copied ? <CheckIcon size={14} className="text-[#00f541]" /> : <CopyIcon size={14} />}
                 </button>
@@ -190,9 +190,9 @@ export default function CodeConnect({
                 <button
                   onClick={handleRunCode}
                   disabled={isRunning}
-                  className="px-3.5 py-1 text-xs font-mono rounded-md border border-white/20 bg-white/5 text-zinc-200 hover:text-[#00f541] hover:border-[#00f541]/70 hover:bg-[#00f541]/10 transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50 active:scale-95 shadow-sm"
+                  className="px-2.5 sm:px-3.5 py-1 text-[11px] sm:text-xs font-mono rounded-md border border-white/20 bg-white/5 text-zinc-200 hover:text-[#00f541] hover:border-[#00f541]/70 hover:bg-[#00f541]/10 transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50 active:scale-95 shadow-sm"
                 >
-                  <PlayIcon size={11} className={isRunning ? "animate-spin" : "text-[#00f541]"} />
+                  <PlayIcon size={10} className={isRunning ? "animate-spin" : "text-[#00f541]"} />
                   <span>{isRunning ? "Running..." : "Run Code"}</span>
                 </button>
               </div>

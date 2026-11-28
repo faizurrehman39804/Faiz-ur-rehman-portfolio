@@ -61,7 +61,7 @@ function SkillCard({ skill }: { skill: (typeof skills)[0] }) {
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#16171d]/80 p-4 transition-all duration-300 hover:border-primary/50 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(0,245,65,0.15)]"
+      className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#16171d]/80 p-3 sm:p-4 transition-all duration-300 hover:border-primary/50 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(0,245,65,0.15)]"
     >
       {/* Dynamic Cursor Spotlight Overlay */}
       <div
@@ -72,10 +72,10 @@ function SkillCard({ skill }: { skill: (typeof skills)[0] }) {
         }}
       />
 
-      <div className="flex items-center gap-3.5 relative z-10">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-black/40 border border-white/10 group-hover:border-primary/40 transition-colors shadow-inner">
+      <div className="flex items-center gap-2.5 sm:gap-3.5 relative z-10">
+        <div className="flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-black/40 border border-white/10 group-hover:border-primary/40 transition-colors shadow-inner">
           <span
-            className="text-lg font-black heading-font select-none"
+            className="text-base sm:text-lg font-black heading-font select-none"
             style={{ color: skill.color }}
           >
             {skill.name.charAt(0)}
@@ -83,14 +83,14 @@ function SkillCard({ skill }: { skill: (typeof skills)[0] }) {
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-1">
-            <h4 className="text-sm font-bold text-foreground/90 group-hover:text-primary transition-colors truncate">
+            <h4 className="text-xs sm:text-sm font-bold text-foreground/90 group-hover:text-primary transition-colors truncate">
               {skill.name}
             </h4>
-            <span className="text-[9px] font-mono uppercase text-muted/60 shrink-0">
+            <span className="text-[8px] sm:text-[9px] font-mono uppercase text-muted/60 shrink-0">
               {skill.experience}
             </span>
           </div>
-          <span className="text-[11px] text-muted font-mono uppercase tracking-wider block truncate mt-0.5">
+          <span className="text-[10px] sm:text-[11px] text-muted font-mono uppercase tracking-wider block truncate mt-0.5">
             {skill.category}
           </span>
         </div>

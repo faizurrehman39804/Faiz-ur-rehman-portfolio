@@ -87,7 +87,7 @@ function ExperienceCard({ exp }: { exp: (typeof experiences)[0] }) {
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#16171d]/85 p-6 md:p-8 transition-all duration-300 hover:border-primary/50 hover:shadow-[0_16px_40px_rgba(0,245,65,0.12)]"
+      className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#16171d]/85 p-5 sm:p-7 md:p-8 transition-all duration-300 hover:border-primary/50 hover:shadow-[0_16px_40px_rgba(0,245,65,0.12)]"
     >
       {/* Osmo Spotlight Glow */}
       <div
@@ -159,7 +159,7 @@ export default function Experience() {
             // Career Progression
           </p>
         </div>
-        <h2 className="heading-font text-5xl md:text-7xl text-foreground -skew-x-3">
+        <h2 className="heading-font text-4xl sm:text-6xl md:text-7xl text-foreground -skew-x-3">
           WORK EXPERIENCE
         </h2>
         <p className="text-muted text-sm md:text-base mt-2 max-w-xl">

@@ -10,18 +10,19 @@ export default function CustomCursor() {
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
 
-  // Smooth spring physics for fluid follower feel
-  const springConfig = { damping: 28, stiffness: 350, mass: 0.5 };
+  // Smooth fluid spring physics for outer ring
+  const springConfig = { damping: 28, stiffness: 400, mass: 0.4 };
   const cursorX = useSpring(mouseX, springConfig);
   const cursorY = useSpring(mouseY, springConfig);
 
-  const dotConfig = { damping: 40, stiffness: 800, mass: 0.1 };
+  // Ultra-fast responsive dot spring
+  const dotConfig = { damping: 45, stiffness: 900, mass: 0.1 };
   const dotX = useSpring(mouseX, dotConfig);
   const dotY = useSpring(mouseY, dotConfig);
 
   useEffect(() => {
-    // Detect touch device
-    if (window.matchMedia("(pointer: coarse)").matches) {
+    // Detect mobile touch devices
+    if (window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window) {
       setIsTouchDevice(true);
       return;
     }
@@ -34,7 +35,7 @@ export default function CustomCursor() {
       const target = e.target as HTMLElement | null;
       if (!target) return;
 
-      // Check for custom cursor text
+      // Check for custom cursor badge text
       const cursorTarget = target.closest("[data-cursor]") as HTMLElement | null;
       if (cursorTarget) {
         setCursorText(cursorTarget.getAttribute("data-cursor") || "VIEW");
@@ -44,8 +45,10 @@ export default function CustomCursor() {
         setCursorText("");
       }
 
-      // Check if interactive element
-      const interactive = target.closest("a, button, input, textarea, select, [role='button'], .cursor-pointer");
+      // Check if hovering over any clickable / interactive element
+      const interactive = target.closest(
+        "a, button, input, textarea, select, [role='button'], .cursor-pointer, [tabindex='0']"
+      );
       setIsPointer(!!interactive);
     };
 
@@ -57,7 +60,7 @@ export default function CustomCursor() {
       setIsVisible(true);
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
     document.addEventListener("mouseleave", handleMouseLeave);
     document.addEventListener("mouseenter", handleMouseEnter);
 
@@ -68,11 +71,12 @@ export default function CustomCursor() {
     };
   }, [isVisible, mouseX, mouseY]);
 
+  // Completely disabled on mobile and touch devices
   if (isTouchDevice || !isVisible) return null;
 
   return (
     <>
-      {/* Outer Osmo Ring / Badge Follower */}
+      {/* Outer Round Circle (Ghol Dayra) Follower */}
       <motion.div
         className="fixed top-0 left-0 pointer-events-none z-[9999] flex items-center justify-center -translate-x-1/2 -translate-y-1/2"
         style={{
@@ -82,26 +86,26 @@ export default function CustomCursor() {
         initial={{ opacity: 0, scale: 0 }}
         animate={{
           opacity: 1,
-          scale: cursorText ? 1 : isPointer ? 1.5 : 1,
+          scale: cursorText ? 1 : isPointer ? 1.6 : 1,
           width: cursorText ? 72 : 36,
           height: cursorText ? 72 : 36,
         }}
-        transition={{ type: "spring", stiffness: 350, damping: 25 }}
+        transition={{ type: "spring", stiffness: 380, damping: 25 }}
       >
         <div
-          className={`w-full h-full rounded-full transition-all duration-300 flex items-center justify-center ${
+          className={`w-full h-full rounded-full transition-all duration-200 flex items-center justify-center ${
             cursorText
-              ? "bg-[#00f541] text-[#000000] font-bold text-[11px] tracking-widest shadow-[0_0_25px_rgba(0,245,65,0.6)]"
+              ? "bg-[#00f541] text-[#000000] font-bold text-[11px] tracking-widest shadow-[0_0_30px_rgba(0,245,65,0.7)]"
               : isPointer
-              ? "border border-[#00f541]/80 bg-[#00f541]/10 backdrop-blur-[1px] shadow-[0_0_15px_rgba(0,245,65,0.3)]"
-              : "border border-white/30 bg-transparent"
+              ? "border-2 border-[#00f541] bg-[#00f541]/15 backdrop-blur-[1px] shadow-[0_0_20px_rgba(0,245,65,0.4)]"
+              : "border border-[#00f541]/70 bg-[#00f541]/5 shadow-[0_0_12px_rgba(0,245,65,0.2)]"
           }`}
         >
           {cursorText && <span className="uppercase select-none">{cursorText}</span>}
         </div>
       </motion.div>
 
-      {/* Inner Dot Follower (Only when not showing text) */}
+      {/* Inner Precision Neon Green Center Dot */}
       {!cursorText && (
         <motion.div
           className="fixed top-0 left-0 pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2"
@@ -110,12 +114,12 @@ export default function CustomCursor() {
             y: dotY,
           }}
           animate={{
-            scale: isPointer ? 0 : 1,
-            opacity: isPointer ? 0 : 1,
+            scale: isPointer ? 0.6 : 1,
+            opacity: 1,
           }}
           transition={{ duration: 0.15 }}
         >
-          <div className="w-1.5 h-1.5 rounded-full bg-[#00f541] shadow-[0_0_8px_#00f541]" />
+          <div className="w-2 h-2 rounded-full bg-[#00f541] shadow-[0_0_10px_#00f541]" />
         </motion.div>
       )}
     </>
