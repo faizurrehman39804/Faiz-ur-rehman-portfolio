@@ -352,8 +352,6 @@ export default function App() {
           <Skills />
           <BusinessDev />
           <Experience />
-          <Projects />
-          <Pricing />
           <Blog />
 
           {/* Marquee Divider Before Connect */}
